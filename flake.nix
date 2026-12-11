@@ -10,8 +10,8 @@
     let
       # 上流のリビジョン。locks/ のロックファイルはこの rev の package.json に
       # 対応する。両方を同時に更新すること（scripts/update.sh が行う）。
-      upstreamRev = "c9d02dc27fd1d4f49581bd096e1335956e69cb6f";
-      upstreamHash = "sha256-heWQBlK/yomBSxt8dzii0trsHYqOPURoavuqhue9jCw=";
+      upstreamRev = "8dd01fedd2741b75503a1c0b8acd3beb69e97a50";
+      upstreamHash = "sha256-nNsQgvCu20lLWtutNj6RaC+RwsKIirfyPuF4UKuOxSs=";
 
       overlay = final: prev: {
         # ── Knowledge Service ────────────────────────────────────────────
@@ -22,7 +22,7 @@
         # npm 公開版 1.x には metadata/ が無く Panel も Skill API も使えない。
         tdai-core = final.callPackage ./core.nix {
           inherit upstreamRev upstreamHash;
-          npmDepsHash = "sha256-P6kIpPSuTYPeF3W0XEmWZCWJAJkMCNwxt2835i3+T7Y=";
+          npmDepsHash = "sha256-frWMEKf8prXnfuwPaHzTDn4qjpUWyImhz9lggTiRiaw=";
           lockFile = ./locks/core-package-lock.json;
           nodejs = final.nodejs_22;
         };
@@ -33,7 +33,7 @@
         # 別 derivation にする（panel-web.nix の冒頭を参照）。
         tdai-panel-web = final.callPackage ./panel-web.nix {
           inherit upstreamRev upstreamHash;
-          npmDepsHash = "sha256-6YsuS7yzSWzIU2F/Ayz2nXu6ttD5NvaCJRkpSTsqVz0=";
+          npmDepsHash = "sha256-5UK4Asnx/noyqd27Y5W8tYNXvaVUwmD6h8lj1OTz5rc=";
           lockFile = ./locks/panel-web-package-lock.json;
         };
 
@@ -48,7 +48,7 @@
         tdai-knowledge = final.callPackage ./knowledge.nix {
           inherit upstreamRev upstreamHash;
           # nix build が失敗したときに表示される値へ差し替える
-          npmDepsHash = "sha256-wqvWShUh8qUgtPd5aC06JsMIfPSHd1pwIdmN9XPvIdM=";
+          npmDepsHash = "sha256-gB2l0fsptF+7S4elLcfFDwjWbjb+8mRuwX870LfOVSk=";
           lockFile = ./locks/knowledge-package-lock.json;
           nodejs = final.nodejs_22;
         };

@@ -10,8 +10,8 @@
     let
       # 上流のリビジョン。locks/ のロックファイルはこの rev の package.json に
       # 対応する。両方を同時に更新すること（scripts/update.sh が行う）。
-      upstreamRev = "0854b0694f43bbcfc20496f7730b50a9f42c702a";
-      upstreamHash = "sha256-yTujiYVUrDBxl5trnzJ8a9auCPHFtiaUm5JePGYl7aE=";
+      upstreamRev = "d481cc0e55bdca96a1bdbdbbd49a9520d5be074e";
+      upstreamHash = "sha256-5yXJj7hA4sbJefwz8axMRI8mZv24mWjoX16VBH9vkQo=";
 
       overlay = final: prev: {
         # ── Knowledge Service ────────────────────────────────────────────
@@ -22,7 +22,7 @@
         # npm 公開版 1.x には metadata/ が無く Panel も Skill API も使えない。
         tdai-core = final.callPackage ./core.nix {
           inherit upstreamRev upstreamHash;
-          npmDepsHash = "sha256-KbU5htnnvgRA/Wbifw7vw6fzwCYSYSekNIt7St/kQpU=";
+          npmDepsHash = "sha256-7klYMnMmAs8wXqDcm0PFoAQRRGc2gwWLJ03YnB7I50M=";
           lockFile = ./locks/core-package-lock.json;
           nodejs = final.nodejs_22;
         };
@@ -33,14 +33,14 @@
         # 別 derivation にする（panel-web.nix の冒頭を参照）。
         tdai-panel-web = final.callPackage ./panel-web.nix {
           inherit upstreamRev upstreamHash;
-          npmDepsHash = "sha256-CFh0KpjG+33tUGlcKKsdsusauEnZsDA8n2Xu5qRe02c=";
+          npmDepsHash = "sha256-dUZZt0rS/ayCJvUxPe4C4AIXWz//Ai75FhpL0EifJYg=";
           lockFile = ./locks/panel-web-package-lock.json;
         };
 
         tdai-panel = final.callPackage ./panel.nix {
           inherit upstreamRev upstreamHash;
           inherit (final) tdai-panel-web;
-          npmDepsHash = "sha256-TAAmyVIuXLEqWbdrjOfh8TE8vGCNxUNE4lhs2Mt7DDk=";
+          npmDepsHash = "sha256-qzwSzGCXihvXMAHeTBFX6u4qmwu2PS4yEh4RvYFmY7Y=";
           lockFile = ./locks/panel-package-lock.json;
           nodejs = final.nodejs_22;
         };
@@ -48,7 +48,7 @@
         tdai-knowledge = final.callPackage ./knowledge.nix {
           inherit upstreamRev upstreamHash;
           # nix build が失敗したときに表示される値へ差し替える
-          npmDepsHash = "sha256-/W4BioU4qTvbZrut4FB3yTbvvzw//VhzThrnVeASZ8A=";
+          npmDepsHash = "sha256-fVGrtgvUZmA3Pr2GAdQmU8MAqZsEGTn/Ew5aL3Hnuys=";
           lockFile = ./locks/knowledge-package-lock.json;
           nodejs = final.nodejs_22;
         };
